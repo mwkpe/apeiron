@@ -5,6 +5,7 @@
 #include <glm/glm.hpp>
 #include "apeiron/engine/entity.h"
 #include "apeiron/engine/collision.h"
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/model.h"
 
 
@@ -28,6 +29,10 @@ public:
       transform().position(), 0.5f * transform().scale().x}; }
 
   void render() const override { if (model_) for (const auto& mesh : *model_) mesh.render(); }
+  [[nodiscard]] engine::Render_stats render_stats() const override
+  {
+    return model_ ? model_->render_stats() : engine::Render_stats{};
+  }
 
 private:
   bool on_ = false;

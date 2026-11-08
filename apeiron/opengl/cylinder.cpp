@@ -183,3 +183,10 @@ void apeiron::opengl::Cylinder::render() const
   glDrawArrays(GL_TRIANGLE_FAN, wall_vertices, disk_vertices);
   glDrawArrays(GL_TRIANGLE_FAN, wall_vertices + disk_vertices, disk_vertices);
 }
+
+
+auto apeiron::opengl::Cylinder::render_stats() const -> engine::Render_stats
+{
+  // The wall strip and both disk fans each form n - 2 triangles from their n vertices
+  return {3, vertex_count_ > 6 ? vertex_count_ - 6 : 0};
+}

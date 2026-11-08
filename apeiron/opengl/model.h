@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <string_view>
 #include <vector>
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/engine/vertex.h"
 #include "apeiron/opengl/triangles.h"
 
@@ -22,6 +23,8 @@ public:
 
   void render() const;
   void render(std::size_t index) const;
+  [[nodiscard]] engine::Render_stats render_stats() const;
+  [[nodiscard]] engine::Render_stats render_stats(std::size_t index) const;
 
 private:
   std::vector<Triangles> meshes_;

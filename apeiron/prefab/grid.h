@@ -4,6 +4,7 @@
 
 #include <glm/glm.hpp>
 #include "apeiron/engine/entity.h"
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/grid.h"
 
 
@@ -21,6 +22,7 @@ public:
   [[nodiscard]] glm::vec2 size() const { return grid_.size(); }
   [[nodiscard]] glm::uvec2 cells() const { return grid_.cells(); }
   void render() const override { grid_.render(); };
+  [[nodiscard]] engine::Render_stats render_stats() const override { return grid_.render_stats(); }
 
 private:
   opengl::Grid grid_;

@@ -27,3 +27,9 @@ void apeiron::prefab::Origin::render() const
   y_.render();
   z_.render();
 }
+
+
+auto apeiron::prefab::Origin::render_stats() const -> engine::Render_stats
+{
+  return x_.render_stats() + y_.render_stats() + z_.render_stats();
+}

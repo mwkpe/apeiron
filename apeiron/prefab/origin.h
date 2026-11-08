@@ -5,6 +5,7 @@
 #include <glm/glm.hpp>
 #include <cstdint>
 #include "apeiron/engine/entity.h"
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/cylinder.h"
 
 
@@ -17,6 +18,7 @@ public:
   void init(int points, float radius, float height);
   void init_rgb(int points, float radius, float height);
   void render() const override;
+  [[nodiscard]] engine::Render_stats render_stats() const override;
 
 private:
   opengl::Cylinder x_;

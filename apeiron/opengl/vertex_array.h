@@ -4,6 +4,7 @@
 
 #include <cstdint>
 #include <vector>
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/engine/vertex.h"
 #include "apeiron/opengl/enums.h"
 
@@ -25,6 +26,12 @@ public:
   virtual void render([[maybe_unused]] std::uint32_t index) const {};
   virtual void render([[maybe_unused]] std::uint32_t start,
       [[maybe_unused]] std::uint32_t count) const {}
+
+  [[nodiscard]] virtual engine::Render_stats render_stats() const { return {}; }
+  [[nodiscard]] virtual engine::Render_stats render_stats(
+      [[maybe_unused]] std::uint32_t index) const { return {}; }
+  [[nodiscard]] virtual engine::Render_stats render_stats([[maybe_unused]] std::uint32_t start,
+      [[maybe_unused]] std::uint32_t count) const { return {}; }
 
 protected:
   void delete_buffers();

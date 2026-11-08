@@ -62,6 +62,28 @@ auto apeiron::opengl::Meshset::entry_at(std::uint32_t index) const -> std::optio
 }
 
 
+auto apeiron::opengl::Meshset::vertex_range(std::uint32_t start, std::uint32_t count) const
+    -> std::optional<Vertex_range>
+{
+  if (start < index_offset_ || count == 0) {
+    return std::nullopt;
+  }
+
+  const std::uint32_t first = start - index_offset_;
+
+  if (first >= entry_count()) {
+    return std::nullopt;
+  }
+
+  // Entries are stored back to back, so a range of them is one continuous block of vertices
+  const std::uint32_t last = first + std::min(count, entry_count() - first) - 1;
+  const std::uint32_t first_vertex = entries_[first].first_vertex;
+
+  return Vertex_range{first_vertex,
+      entries_[last].first_vertex + entries_[last].vertex_count - first_vertex};
+}
+
+
 void apeiron::opengl::Meshset::render() const
 {
   glBindVertexArray(vao_);
@@ -75,6 +97,16 @@ void apeiron::opengl::Meshset::render(std::uint32_t index) const
     glBindVertexArray(vao_);
     glDrawArrays(GL_TRIANGLES, static_cast<GLint>(entry->first_vertex),
         static_cast<GLsizei>(entry->vertex_count));
+  }
+}
+
+
+void apeiron::opengl::Meshset::render(std::uint32_t start, std::uint32_t count) const
+{
+  if (auto range = vertex_range(start, count); range) {
+    glBindVertexArray(vao_);
+    glDrawArrays(GL_TRIANGLES, static_cast<GLint>(range->first_vertex),
+        static_cast<GLsizei>(range->vertex_count));
   }
 }
 
@@ -100,6 +132,27 @@ void apeiron::opengl::Meshset::render_points_batched(std::uint32_t count) const
 {
   glBindVertexArray(vao_);
   glMultiDrawArraysIndirect(GL_POINTS, 0, static_cast<GLint>(count), 0);
+}
+
+
+auto apeiron::opengl::Meshset::render_stats(std::uint32_t index) const -> engine::Render_stats
+{
+  if (auto entry = entry_at(index); entry) {
+    return {1, entry->vertex_count / 3};
+  }
+
+  return {};
+}
+
+
+auto apeiron::opengl::Meshset::render_stats(std::uint32_t start, std::uint32_t count) const
+    -> engine::Render_stats
+{
+  if (auto range = vertex_range(start, count); range) {
+    return {1, range->vertex_count / 3};
+  }
+
+  return {};
 }
 
 

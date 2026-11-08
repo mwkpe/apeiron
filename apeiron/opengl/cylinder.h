@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <glm/glm.hpp>
 #include "apeiron/engine/enums.h"
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/vertex_array.h"
 
 
@@ -19,6 +20,7 @@ public:
       const glm::vec4& color);
 
   void render() const override;
+  [[nodiscard]] engine::Render_stats render_stats() const override;
 };
 
 

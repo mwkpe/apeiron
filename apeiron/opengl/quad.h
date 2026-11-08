@@ -4,6 +4,7 @@
 
 #include <glm/glm.hpp>
 #include "apeiron/engine/primitive.h"
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/engine/vertex.h"
 #include "apeiron/opengl/vertex_array.h"
 
@@ -45,6 +46,7 @@ public:
       engine::Face face = engine::Face::Front, const glm::vec3& position = glm::vec3{0.0f});
 
   void render() const override;
+  [[nodiscard]] engine::Render_stats render_stats() const override { return {1, vertex_count_ / 3}; }
 };
 
 

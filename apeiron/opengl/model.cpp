@@ -31,6 +31,28 @@ void apeiron::opengl::Model::render(std::size_t index) const
 }
 
 
+auto apeiron::opengl::Model::render_stats() const -> engine::Render_stats
+{
+  engine::Render_stats stats;
+
+  for (const auto& mesh : meshes_) {
+    stats += mesh.render_stats();
+  }
+
+  return stats;
+}
+
+
+auto apeiron::opengl::Model::render_stats(std::size_t index) const -> engine::Render_stats
+{
+  if (index < meshes_.size()) {
+    return meshes_[index].render_stats();
+  }
+
+  return {};
+}
+
+
 namespace apeiron::opengl {
 
 

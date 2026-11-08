@@ -4,6 +4,7 @@
 
 #include <cstdint>
 #include <string_view>
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/texture.h"
 #include "apeiron/opengl/vertex_array.h"
 
@@ -19,6 +20,10 @@ public:
   void load_texture(std::string_view filename, Pixel_format pixel_format);
   void bind() const;
   void render(std::uint32_t i) const override;
+  [[nodiscard]] engine::Render_stats render_stats([[maybe_unused]] std::uint32_t i) const override
+  {
+    return {1, vertices_per_tile_ / 3};
+  }
   [[nodiscard]] float tile_width() const { return tile_width_; }
   [[nodiscard]] float tile_height() const { return tile_height_; }
   Texture& texture() { return texture_; }

@@ -3,6 +3,7 @@
 
 
 #include <glm/glm.hpp>
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/vertex_array.h"
 
 
@@ -23,6 +24,7 @@ public:
   [[nodiscard]] glm::uvec2 cells() const { return cells_; }
 
   void render() const override;
+  [[nodiscard]] engine::Render_stats render_stats() const override { return {1, 0}; }
 
 private:
   glm::vec2 size_ = glm::vec2{1.0f};

@@ -4,6 +4,7 @@
 
 #include <cstdint>
 #include <vector>
+#include "apeiron/engine/render_stats.h"
 #include "apeiron/opengl/vertex_array.h"
 
 
@@ -20,6 +21,8 @@ public:
   void render() const override;
   void render_batched(std::uint32_t count) const;
   void render_points_batched(std::uint32_t count) const;
+
+  [[nodiscard]] engine::Render_stats render_stats() const override { return {1, vertex_count_ / 3}; }
 };
 
 
