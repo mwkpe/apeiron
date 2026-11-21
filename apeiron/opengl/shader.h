@@ -28,6 +28,7 @@ public:
   void compose(const std::vector<std::string>& vs_files, const std::vector<std::string>& fs_files,
       const std::vector<std::string>& gs_files = {});
   void use() const;
+
   void set_uniform(const char* name, bool value) const;
   void set_uniform(const char* name, std::int32_t value) const;
   void set_uniform(const char* name, std::uint32_t value) const;
@@ -42,6 +43,8 @@ public:
   void set_uniform(const char* name, const glm::uvec3& vec) const;
   void set_uniform(const char* name, const glm::uvec4& vec) const;
   void set_uniform(const char* name, const glm::mat4& mat) const;
+
+  std::uint32_t id() const { return id_; }
 
 private:
   void delete_program();
