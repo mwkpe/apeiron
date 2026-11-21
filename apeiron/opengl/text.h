@@ -41,6 +41,7 @@ public:
   void reset_visible() { set_visible(0, std::numeric_limits<std::uint32_t>::max()); }
 
   void render() const override { meshset_.render(visible_start_, visible_count_); }
+
   [[nodiscard]] engine::Render_stats render_stats() const override
   {
     return meshset_.render_stats(visible_start_, visible_count_);
@@ -78,6 +79,7 @@ public:
   void reset_visible() { set_visible(0, std::numeric_limits<std::uint32_t>::max()); }
 
   void render() const override { meshset_.render(visible_start_, visible_count_); }
+
   [[nodiscard]] engine::Render_stats render_stats() const override
   {
     return meshset_.render_stats(visible_start_, visible_count_);
