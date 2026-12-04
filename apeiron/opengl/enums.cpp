@@ -49,3 +49,14 @@ std::uint32_t apeiron::opengl::as_gl(Usage_hint hint)
 
   return GL_STATIC_DRAW;
 }
+
+
+std::int32_t apeiron::opengl::as_gl(Color_format color_format)
+{
+  switch (color_format) {
+    case Color_format::Rgba8: return GL_RGBA8;
+    case Color_format::Rgba16f: return GL_RGBA16F;
+  }
+
+  return GL_RGBA8;
+}
