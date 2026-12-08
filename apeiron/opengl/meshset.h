@@ -52,7 +52,7 @@ public:
 
   [[nodiscard]] engine::Render_stats render_stats() const override { return {1, vertex_count_ / 3}; }
   [[nodiscard]] engine::Render_stats render_stats(std::uint32_t index) const override;
-  [[nodiscard]] engine::Render_stats render_stats(std::uint32_t start,
+  [[nodiscard]] engine::Render_stats render_stats(std::uint32_t index,
       std::uint32_t count) const override;
 
   [[nodiscard]] bool is_empty() const { return entries_.empty(); }
@@ -67,7 +67,7 @@ private:
     std::uint32_t vertex_count;
   };
 
-  [[nodiscard]] std::optional<Vertex_range> vertex_range(std::uint32_t start,
+  [[nodiscard]] std::optional<Vertex_range> vertex_range(std::uint32_t index,
       std::uint32_t count) const;
 
   std::vector<Meshset_entry> entries_;

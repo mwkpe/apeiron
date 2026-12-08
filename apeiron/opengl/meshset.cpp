@@ -62,14 +62,14 @@ auto apeiron::opengl::Meshset::entry_at(std::uint32_t index) const -> std::optio
 }
 
 
-auto apeiron::opengl::Meshset::vertex_range(std::uint32_t start, std::uint32_t count) const
+auto apeiron::opengl::Meshset::vertex_range(std::uint32_t index, std::uint32_t count) const
     -> std::optional<Vertex_range>
 {
-  if (start < index_offset_ || count == 0) {
+  if (index < index_offset_ || count == 0) {
     return std::nullopt;
   }
 
-  const std::uint32_t first = start - index_offset_;
+  const std::uint32_t first = index - index_offset_;
 
   if (first >= entry_count()) {
     return std::nullopt;
@@ -184,10 +184,10 @@ auto apeiron::opengl::Meshset::render_stats(std::uint32_t index) const -> engine
 }
 
 
-auto apeiron::opengl::Meshset::render_stats(std::uint32_t start, std::uint32_t count) const
+auto apeiron::opengl::Meshset::render_stats(std::uint32_t index, std::uint32_t count) const
     -> engine::Render_stats
 {
-  if (auto range = vertex_range(start, count); range) {
+  if (auto range = vertex_range(index, count); range) {
     return {1, range->vertex_count / 3};
   }
 
