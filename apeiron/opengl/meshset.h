@@ -38,9 +38,16 @@ public:
 
   void render() const override;
   void render(std::uint32_t index) const override;
-  void render(std::uint32_t start, std::uint32_t count) const override;
-  void render_batched(std::uint32_t count) const;
+  void render(std::uint32_t index, std::uint32_t count) const override;
+  void render_sub(std::uint32_t index, std::uint32_t vertex_start, std::uint32_t vertex_count) const;
+
+  void render_points() const;
   void render_points(std::uint32_t index) const;
+  void render_points(std::uint32_t index, std::uint32_t count) const;
+  void render_points_sub(std::uint32_t index, std::uint32_t vertex_start,
+      std::uint32_t vertex_count) const;
+
+  void render_batched(std::uint32_t count) const;
   void render_points_batched(std::uint32_t count) const;
 
   [[nodiscard]] engine::Render_stats render_stats() const override { return {1, vertex_count_ / 3}; }

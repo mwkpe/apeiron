@@ -78,9 +78,9 @@ auto apeiron::opengl::Meshset::vertex_range(std::uint32_t start, std::uint32_t c
   // Entries are stored back to back, so a range of them is one continuous block of vertices
   const std::uint32_t last = first + std::min(count, entry_count() - first) - 1;
   const std::uint32_t first_vertex = entries_[first].first_vertex;
+  const auto& entry = entries_[last];
 
-  return Vertex_range{first_vertex,
-      entries_[last].first_vertex + entries_[last].vertex_count - first_vertex};
+  return Vertex_range{first_vertex, entry.first_vertex + entry.vertex_count - first_vertex};
 }
 
 
@@ -101,9 +101,9 @@ void apeiron::opengl::Meshset::render(std::uint32_t index) const
 }
 
 
-void apeiron::opengl::Meshset::render(std::uint32_t start, std::uint32_t count) const
+void apeiron::opengl::Meshset::render(std::uint32_t index, std::uint32_t count) const
 {
-  if (auto range = vertex_range(start, count); range) {
+  if (auto range = vertex_range(index, count); range) {
     glBindVertexArray(vao_);
     glDrawArrays(GL_TRIANGLES, static_cast<GLint>(range->first_vertex),
         static_cast<GLsizei>(range->vertex_count));
@@ -111,10 +111,21 @@ void apeiron::opengl::Meshset::render(std::uint32_t start, std::uint32_t count) 
 }
 
 
-void apeiron::opengl::Meshset::render_batched(std::uint32_t count) const
+void apeiron::opengl::Meshset::render_sub(std::uint32_t index, std::uint32_t vertex_start,
+    std::uint32_t vertex_count) const
+{
+  if (auto entry = entry_at(index); entry && vertex_start < entry->vertex_count) {
+    glBindVertexArray(vao_);
+    glDrawArrays(GL_TRIANGLES, static_cast<GLint>(entry->first_vertex + vertex_start),
+        static_cast<GLsizei>(std::min(vertex_count, entry->vertex_count - vertex_start)));
+  }
+}
+
+
+void apeiron::opengl::Meshset::render_points() const
 {
   glBindVertexArray(vao_);
-  glMultiDrawArraysIndirect(GL_TRIANGLES, nullptr, static_cast<GLint>(count), 0);
+  glDrawArrays(GL_POINTS, 0, static_cast<GLsizei>(vertex_count_));
 }
 
 
@@ -125,6 +136,34 @@ void apeiron::opengl::Meshset::render_points(std::uint32_t index) const
     glDrawArrays(GL_POINTS, static_cast<GLint>(entry->first_vertex),
         static_cast<GLsizei>(entry->vertex_count));
   }
+}
+
+
+void apeiron::opengl::Meshset::render_points(std::uint32_t index, std::uint32_t count) const
+{
+  if (auto range = vertex_range(index, count); range) {
+    glBindVertexArray(vao_);
+    glDrawArrays(GL_POINTS, static_cast<GLint>(range->first_vertex),
+        static_cast<GLsizei>(range->vertex_count));
+  }
+}
+
+
+void apeiron::opengl::Meshset::render_points_sub(std::uint32_t index, std::uint32_t vertex_start,
+    std::uint32_t vertex_count) const
+{
+  if (auto entry = entry_at(index); entry && vertex_start < entry->vertex_count) {
+    glBindVertexArray(vao_);
+    glDrawArrays(GL_POINTS, static_cast<GLint>(entry->first_vertex + vertex_start),
+        static_cast<GLsizei>(std::min(vertex_count, entry->vertex_count - vertex_start)));
+  }
+}
+
+
+void apeiron::opengl::Meshset::render_batched(std::uint32_t count) const
+{
+  glBindVertexArray(vao_);
+  glMultiDrawArraysIndirect(GL_TRIANGLES, nullptr, static_cast<GLint>(count), 0);
 }
 
 
